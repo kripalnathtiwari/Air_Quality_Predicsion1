@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pollution Level Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Pollution Level Prediction</h1>
+
+    <form method="POST">
+        <input type="number" step="any" name="pollutant_min" placeholder="Pollutant Minimum" required>
+        <input type="number" step="any" name="pollutant_max" placeholder="Pollutant Maximum" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            Predicted Pollution Level: <strong>{{ result }}</strong>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
